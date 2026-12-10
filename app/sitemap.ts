@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { articles, capabilities, careers } from '@/lib/content'
 import { legalDocs, legalOrder } from '@/lib/legal'
 import { SITE_URL } from '@/lib/seo'
+import { WORKSHOP_PATH, workshop } from '@/lib/workshop'
 
 const absolute = (path: string) => `${SITE_URL}${encodeURI(path)}`
 
@@ -44,6 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       ...(c.heroImage && { images: [absolute(c.heroImage.src)] }),
     })),
+    {
+      url: `${SITE_URL}${WORKSHOP_PATH}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+      images: [absolute(workshop.heroImage.src), absolute(workshop.ogImage)],
+    },
     ...articles.map((a) => ({
       url: `${SITE_URL}/insights/${a.slug}`,
       lastModified: new Date(a.isoDate),

@@ -7,6 +7,7 @@ import AcademyPathways from '@/components/academy-pathways'
 import EnquiryBlock from '@/components/enquiry-block'
 import BackToHome from '@/components/back-to-home'
 import JsonLd from '@/components/json-ld'
+import WorkshopPromoCard from '@/components/workshop/promo-card'
 import { capabilities, engagements, getCapability } from '@/lib/content'
 import { pageMetadata, serviceSchema } from '@/lib/seo'
 
@@ -249,7 +250,12 @@ export default async function CapabilityPage({ params }: Params) {
         </div>
       </section>
 
-      {capability.slug === 'ai-academy' && <AcademyPathways />}
+      {capability.slug === 'ai-academy' && (
+        <>
+          <WorkshopPromoCard placement="academy" />
+          <AcademyPathways />
+        </>
+      )}
 
       {example && (
         <section

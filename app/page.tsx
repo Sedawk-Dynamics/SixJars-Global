@@ -7,6 +7,7 @@ import WhySixJars from '@/components/home/why-six-jars'
 import ProcessSteps from '@/components/home/process-steps'
 import EnquiryBlock from '@/components/enquiry-block'
 import InsightList from '@/components/insight-list'
+import WorkshopPromoCard from '@/components/workshop/promo-card'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
@@ -50,6 +51,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      {/* Posters print only "sixjarsglobal.com", so the homepage points to the workshop. */}
+      <WorkshopPromoCard placement="home" />
       <Care />
       <CapabilityCards images={homeImages} compactTop />
       <WhySixJars />

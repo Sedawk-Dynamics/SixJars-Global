@@ -6,7 +6,9 @@ import { legalDocs, legalOrder } from '@/lib/legal'
 import { LOGO_SRC, LOGO_W, LOGO_H } from './site-header'
 import BackToTop from './back-to-top'
 import { CookieSettingsButton } from './cookie-manager'
+import HideOnPath from './hide-on-path'
 import { patternVars } from '@/lib/patterns'
+import { WORKSHOP_PATH } from '@/lib/workshop'
 
 /** Brand marks were dropped from lucide v1, so LinkedIn ships inline. */
 function LinkedInMark() {
@@ -55,7 +57,9 @@ const socialLinks = [
   { label: 'Six Jars Global on X', href: org.x, icon: <XMark />, external: true },
   { label: 'Six Jars Global on Facebook', href: org.facebook, icon: <FacebookMark />, external: true },
   { label: `Email ${org.email}`, href: `mailto:${org.email}`, icon: <Mail size={18} aria-hidden="true" /> },
-  { label: `Call ${org.phone}`, href: `tel:${org.phoneHref}`, icon: <Phone size={18} aria-hidden="true" /> },
+  // The workshop page may show only the registration desk's number, which
+  // confirms payments, so the company line is left off that page.
+  { label: `Call ${org.phone}`, href: `tel:${org.phoneHref}`, icon: <Phone size={18} aria-hidden="true" />, hideOn: WORKSHOP_PATH },
 ]
 
 const companyLinks = [
@@ -137,18 +141,27 @@ export default function SiteFooter() {
             </p>
 
             <ul className="mt-4 flex flex-wrap items-center gap-2" aria-label="Social and contact links">
-              {socialLinks.map((s) => (
-                <li key={s.href}>
-                  <a
-                    href={s.href}
-                    {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    aria-label={s.external ? `${s.label} (opens in a new tab)` : s.label}
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-full text-gold bg-white/10 transition-colors hover:text-black hover:bg-gold"
-                  >
-                    {s.icon}
-                  </a>
-                </li>
-              ))}
+              {socialLinks.map((s) => {
+                const item = (
+                  <li key={s.href}>
+                    <a
+                      href={s.href}
+                      {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      aria-label={s.external ? `${s.label} (opens in a new tab)` : s.label}
+                      className="inline-flex items-center justify-center w-9 h-9 rounded-full text-gold bg-white/10 transition-colors hover:text-black hover:bg-gold"
+                    >
+                      {s.icon}
+                    </a>
+                  </li>
+                )
+                return s.hideOn ? (
+                  <HideOnPath key={s.href} path={s.hideOn}>
+                    {item}
+                  </HideOnPath>
+                ) : (
+                  item
+                )
+              })}
             </ul>
           </div>
 
@@ -202,12 +215,14 @@ export default function SiteFooter() {
                   </a>
                 </span>
               </p>
-              <p className="flex gap-3">
-                <Phone size={16} aria-hidden="true" className="shrink-0 mt-0.5 text-gold" />
-                <a href={`tel:${org.phoneHref}`} className="hover:text-gold transition-colors">
-                  {org.phone}
-                </a>
-              </p>
+              <HideOnPath path={WORKSHOP_PATH}>
+                <p className="flex gap-3">
+                  <Phone size={16} aria-hidden="true" className="shrink-0 mt-0.5 text-gold" />
+                  <a href={`tel:${org.phoneHref}`} className="hover:text-gold transition-colors">
+                    {org.phone}
+                  </a>
+                </p>
+              </HideOnPath>
               <p className="flex gap-3">
                 <Mail size={16} aria-hidden="true" className="shrink-0 mt-0.5 text-gold" />
                 <a href={`mailto:${org.email}`} className="hover:text-gold transition-colors break-all">

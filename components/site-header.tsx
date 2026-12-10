@@ -15,6 +15,10 @@ import { Menu, X } from 'lucide-react'
  * The bar hides when the reader scrolls down and returns the moment they
  * scroll up, so long pages read without a band across the top. It always
  * returns at the top of the page, and never hides while the menu is open.
+ *
+ * It is sticky rather than fixed, so anything above it in the page (the
+ * workshop announcement bar) pushes it down and then scrolls away, and no
+ * spacer is needed to keep content from starting underneath it.
  */
 
 const navLinks = [
@@ -42,6 +46,14 @@ export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+  // The menu opens just below the header, wherever the header sits on screen.
+  const [menuTop, setMenuTop] = useState(0)
+
+  const toggleMenu = () => {
+    if (!mobileOpen) setMenuTop(Math.max(0, headerRef.current?.getBoundingClientRect().bottom ?? 0))
+    setMobileOpen((v) => !v)
+  }
 
   const lastY = useRef(0)
   const mobileOpenRef = useRef(mobileOpen)
@@ -111,12 +123,9 @@ export default function SiteHeader() {
 
   return (
     <>
-      <a href="#main" className="skip-link">
-        Skip to main content
-      </a>
-
       <header
-        className="site-header fixed top-0 left-0 right-0 z-50 glass-ivory"
+        ref={headerRef}
+        className="site-header sticky top-0 z-50 glass-ivory"
         data-hidden={hidden}
         style={{
           height: 'var(--header-h)',
@@ -162,7 +171,7 @@ export default function SiteHeader() {
             <button
               ref={menuButtonRef}
               type="button"
-              onClick={() => setMobileOpen((v) => !v)}
+              onClick={toggleMenu}
               className="lg:hidden inline-flex items-center gap-2 px-3 rounded-lg text-sm font-semibold"
               style={{ color: 'var(--color-wine)', minHeight: 44 }}
               aria-expanded={mobileOpen}
@@ -178,10 +187,11 @@ export default function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="mobile-menu fixed inset-0 z-40 lg:hidden overflow-y-auto"
+          className="mobile-menu fixed inset-x-0 bottom-0 z-40 lg:hidden overflow-y-auto"
           style={{
+            top: menuTop,
             background: 'var(--color-ivory)',
-            paddingTop: 'calc(var(--header-h) + 1rem)',
+            paddingTop: '1rem',
             paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 2rem)',
           }}
         >
@@ -212,9 +222,6 @@ export default function SiteHeader() {
           </nav>
         </div>
       )}
-
-      {/* Spacer so page content never starts underneath the fixed header. */}
-      <div aria-hidden="true" style={{ height: 'var(--header-h)' }} />
     </>
   )
 }

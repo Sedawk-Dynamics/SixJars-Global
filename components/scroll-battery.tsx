@@ -137,7 +137,8 @@ export default function ScrollBattery({
       className={`scroll-battery pointer-events-none fixed z-40 ${
         corner === 'bottom-right' ? 'right-4 sm:right-6' : 'left-4 sm:left-6'
       }`}
-      style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 1.25rem)' }}
+      // --sticky-cta-h lifts the jar clear of a page's phone Register bar (globals.css).
+      style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 1.25rem + var(--sticky-cta-h, 0px))' }}
     >
       <motion.div
         className="scroll-battery__pill"

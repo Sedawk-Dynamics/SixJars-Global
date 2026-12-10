@@ -19,6 +19,9 @@ const nextConfig = {
       { source: '/capabilities/digital-ai', destination: '/capabilities/digital-platforms', permanent: true },
       { source: '/capabilities/cybersecurity', destination: '/capabilities/cybersecurity-forensics', permanent: true },
       { source: '/capabilities/digital-forensics', destination: '/capabilities/cybersecurity-forensics', permanent: true },
+      // Short link for the Practical AI workshop (posters, WhatsApp, social).
+      // The brief asks for a 301; query strings such as UTM tags pass through.
+      { source: '/practical-ai', destination: '/capabilities/ai-academy/practical-ai-for-ministry', statusCode: 301 },
     ]
   },
   async headers() {

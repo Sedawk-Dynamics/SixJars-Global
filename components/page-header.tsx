@@ -19,6 +19,59 @@ export const verticalVisuals: Record<string, { image: string; alt: string; patte
 }
 
 /**
+ * Breadcrumb trail for dark plum mastheads, with its BreadcrumbList data.
+ * "Home" is prepended; the last item is the current page.
+ */
+const crumbTones = {
+  dark: { link: 'rgba(255,255,255,0.6)', chevron: 'rgba(255,255,255,0.35)', current: 'var(--color-gold)' },
+  light: { link: 'rgba(0,0,0,0.62)', chevron: 'rgba(0,0,0,0.3)', current: 'var(--color-wine)' },
+} as const
+
+export function Breadcrumbs({
+  items,
+  tone = 'dark',
+}: {
+  items: { label: string; href: string }[]
+  /** `light` for pages whose masthead is a light field. */
+  tone?: keyof typeof crumbTones
+}) {
+  if (items.length === 0) return null
+  const colors = crumbTones[tone]
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema(items)} />
+      <nav aria-label="Breadcrumb" className="mb-5">
+        <ol className="flex flex-wrap items-center gap-1 text-xs">
+          <li>
+            <Link href="/" className="hover:underline" style={{ color: colors.link }}>
+              Home
+            </Link>
+          </li>
+          {items.map((crumb, i) => (
+            <li key={crumb.href} className="flex items-center gap-1">
+              <ChevronRight size={12} aria-hidden="true" style={{ color: colors.chevron }} />
+              {i === items.length - 1 ? (
+                <span aria-current="page" style={{ color: colors.current }}>
+                  {crumb.label}
+                </span>
+              ) : (
+                <Link
+                  href={crumb.href}
+                  className="hover:underline"
+                  style={{ color: colors.link }}
+                >
+                  {crumb.label}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </>
+  )
+}
+
+/**
  * Shared page masthead: patterned plum field, a relevant image on the left
  * and the heading on the right, with a real breadcrumb trail.
  */
@@ -66,44 +119,7 @@ export default function PageHeader({
       />
 
       <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        {breadcrumbs.length > 0 && <JsonLd data={breadcrumbSchema(breadcrumbs)} />}
-        {breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex flex-wrap items-center gap-1 text-xs">
-              <li>
-                <Link
-                  href="/"
-                  className="hover:underline"
-                  style={{ color: 'rgba(255,255,255,0.6)' }}
-                >
-                  Home
-                </Link>
-              </li>
-              {breadcrumbs.map((crumb, i) => (
-                <li key={crumb.href} className="flex items-center gap-1">
-                  <ChevronRight
-                    size={12}
-                    aria-hidden="true"
-                    style={{ color: 'rgba(255,255,255,0.35)' }}
-                  />
-                  {i === breadcrumbs.length - 1 ? (
-                    <span aria-current="page" style={{ color: 'var(--color-gold)' }}>
-                      {crumb.label}
-                    </span>
-                  ) : (
-                    <Link
-                      href={crumb.href}
-                      className="hover:underline"
-                      style={{ color: 'rgba(255,255,255,0.6)' }}
-                    >
-                      {crumb.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
+        <Breadcrumbs items={breadcrumbs} />
 
         <div
           className={

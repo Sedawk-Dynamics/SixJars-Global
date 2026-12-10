@@ -5,8 +5,15 @@ import SiteFooter from '@/components/site-footer'
 import CookieManager from '@/components/cookie-manager'
 import ScrollBattery from '@/components/scroll-battery-lazy'
 import JsonLd from '@/components/json-ld'
+import AnnouncementBar from '@/components/workshop/announcement-bar'
 import { LOCALE, SITE_NAME, SITE_URL, organizationSchema, websiteSchema } from '@/lib/seo'
+import { ANNOUNCE_DISMISS_KEY } from '@/lib/workshop'
 import './globals.css'
+
+// Regenerate pages at most hourly, so date-driven content (the Practical AI
+// workshop bar, cards and event page, lib/workshop.ts) changes state without
+// a redeploy. Every page carries the announcement bar, hence the root layout.
+export const revalidate = 3600
 
 // Fonts are self-hosted in app/fonts so the build never fetches from Google.
 // Both are the Latin subset of the Google Fonts variable files (SIL OFL).
@@ -135,17 +142,29 @@ if (c && c.analytics) {
 }
 `
 
+// A dismissed announcement bar stays hidden for the browser session. Applied
+// before first paint, so the bar never flashes in and pushes the page down.
+const announceInit = `try{if(sessionStorage.getItem(${JSON.stringify(ANNOUNCE_DISMISS_KEY)})==='1')document.documentElement.setAttribute('data-announce-dismissed','')}catch(e){}`
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${manrope.variable} ${cormorant.variable}`}>
+    // suppressHydrationWarning: announceInit may add an attribute to <html>
+    // before React hydrates. It applies to this element's attributes only.
+    <html lang="en-IN" className={`${manrope.variable} ${cormorant.variable}`} suppressHydrationWarning>
       <head>
         {/* Google tag (gtag.js) — kept first in <head>, as Google asks. */}
         <script dangerouslySetInnerHTML={{ __html: gtagInit }} />
+        <script dangerouslySetInnerHTML={{ __html: announceInit }} />
       </head>
       <body className="antialiased font-sans">
         <JsonLd data={[organizationSchema, websiteSchema]} />
+        {/* First tab stop on every page, ahead of the announcement bar. */}
+        <a href="#main" className="skip-link">
+          Skip to main content
+        </a>
+        <AnnouncementBar />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

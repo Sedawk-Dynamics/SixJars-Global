@@ -472,6 +472,105 @@ html {
   transform: translateY(0) scale(1.04);
 }
 
+/* ─────────────────────────────────────────────────────────────────────
+   Practical AI workshop (lib/workshop.ts)
+   ───────────────────────────────────────────────────────────────────── */
+
+/* A dismissed announcement bar stays hidden for the session; the attribute
+   is set before first paint by app/layout.tsx. */
+html[data-announce-dismissed] .announce-bar {
+  display: none;
+}
+
+/* Phone Register bar on the event page: room at the foot of the page so it
+   never covers the footer, and the scroll jar lifted clear of it. */
+@media (max-width: 767.98px) {
+  html[data-sticky-cta] {
+    --sticky-cta-h: 4.25rem;
+  }
+  html[data-sticky-cta] body {
+    padding-bottom: calc(var(--sticky-cta-h) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.workshop-card:hover,
+.workshop-card:focus-visible {
+  box-shadow: 0 20px 44px -24px rgba(58, 13, 39, 0.45) !important;
+}
+
+/* FAQ accordions: native <details>, with a plus/minus in place of the marker. */
+.workshop-faq summary {
+  list-style: none;
+}
+.workshop-faq summary::-webkit-details-marker {
+  display: none;
+}
+.workshop-faq details[open] .faq-icon-closed,
+.workshop-faq details:not([open]) .faq-icon-open {
+  display: none;
+}
+
+/* The look of the v30 social artwork: a warm cream field with a gold glow
+   and faint rings, maroon bands with a gold edge, white panels topped in
+   gold. Gold text on cream uses --art-gold-text (5.4:1); the brand gold
+   is for fills and rules only. */
+:root {
+  --art-cream: #F5EEE5;
+  --art-paper: #FFFDF9;
+  --art-maroon: #4E0D23;
+  --art-maroon-2: #791737;
+  --art-gold: #D9A43A;
+  --art-gold-text: #7F5904;
+  --art-line: #EADFD2;
+  --art-callout: #FBF1DC;
+}
+
+.art-cream {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--art-cream);
+  background-image: radial-gradient(
+    ellipse 60% 65% at var(--glow-x, 85%) var(--glow-y, 0%),
+    rgba(252, 214, 128, 0.5),
+    rgba(252, 214, 128, 0) 70%
+  );
+}
+.art-cream::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-radial-gradient(
+    circle at var(--glow-x, 85%) var(--glow-y, 0%),
+    rgba(154, 107, 5, 0) 0 46px,
+    rgba(154, 107, 5, 0.07) 46px 47px
+  );
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at var(--glow-x, 85%) var(--glow-y, 0%), #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 85% at var(--glow-x, 85%) var(--glow-y, 0%), #000, transparent 75%);
+}
+
+.art-band {
+  background: linear-gradient(100deg, var(--art-maroon) 0%, var(--art-maroon-2) 100%);
+  border-left: 5px solid var(--art-gold);
+}
+
+.art-panel {
+  background: #FFFFFF;
+  border-top: 4px solid var(--art-gold);
+  box-shadow: 0 22px 44px -30px rgba(78, 13, 35, 0.4);
+}
+
+.art-callout {
+  background: var(--art-callout);
+  border-left: 4px solid var(--art-gold);
+}
+
+.art-button {
+  background: linear-gradient(100deg, var(--art-maroon) 0%, var(--art-maroon-2) 100%);
+  color: #FFFFFF;
+}
+
 /* Capability cards: a warm wash that lifts in on hover or keyboard focus. */
 .capability-card__wash {
   opacity: 0;
