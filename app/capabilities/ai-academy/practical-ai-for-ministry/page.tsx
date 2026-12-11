@@ -128,7 +128,7 @@ export default function PracticalAiWorkshopPage() {
                 height={workshop.heroImage.height}
                 priority
                 sizes="(max-width: 1024px) 100vw, 600px"
-                className="w-full h-auto"
+                className="w-full h-auto rounded-2xl shadow-[0_24px_48px_-28px_rgba(78,13,35,0.55)] ring-1 ring-[rgba(217,164,58,0.35)]"
               />
             </div>
 
@@ -215,7 +215,7 @@ export default function PracticalAiWorkshopPage() {
               width={workshop.teamImage.width}
               height={workshop.teamImage.height}
               sizes="352px"
-              className="w-full max-w-[22rem] md:w-[22rem] mx-auto h-auto"
+              className="w-full max-w-[22rem] md:w-[22rem] mx-auto h-auto rounded-2xl shadow-[0_24px_48px_-28px_rgba(78,13,35,0.55)] ring-1 ring-[rgba(217,164,58,0.35)]"
             />
           </div>
 
@@ -275,10 +275,10 @@ export default function PracticalAiWorkshopPage() {
                   <Image
                     src={part.image}
                     alt=""
-                    width={420}
-                    height={270}
+                    width={part.width}
+                    height={part.height}
                     sizes="(max-width: 1024px) 320px, 360px"
-                    className="mt-4 w-full max-w-[20rem] lg:max-w-[22.5rem] h-auto"
+                    className="mt-4 w-full max-w-[20rem] lg:max-w-[22.5rem] h-auto rounded-xl shadow-[0_24px_48px_-28px_rgba(78,13,35,0.55)] ring-1 ring-[rgba(217,164,58,0.35)]"
                   />
                 </div>
 
@@ -346,7 +346,7 @@ export default function PracticalAiWorkshopPage() {
               width={workshop.groupImage.width}
               height={workshop.groupImage.height}
               sizes="320px"
-              className="mt-6 w-full max-w-[20rem] h-auto mx-auto lg:mx-0"
+              className="mt-6 w-full max-w-[20rem] h-auto mx-auto lg:mx-0 rounded-2xl shadow-[0_24px_48px_-28px_rgba(78,13,35,0.55)] ring-1 ring-[rgba(217,164,58,0.35)]"
             />
           </div>
 

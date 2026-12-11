@@ -134,7 +134,10 @@ export default function Hero() {
             </p>
           </div>
 
-          <div>
+          {/* On mobile the jar scene shows first and the text sits below it;
+              from lg up it returns to the right-hand column. The DOM order
+              keeps the h1 first for screen readers and search engines. */}
+          <div className="order-first lg:order-none">
             {/* jars="logo" — each jar in its own logo colour (option 2).
                 jars="uniform" — every jar in the logo gold (option 1). */}
             <JarConstellation jars="logo" />

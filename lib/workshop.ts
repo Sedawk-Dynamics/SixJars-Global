@@ -41,26 +41,26 @@ export const workshop = {
   tagline: 'Every hands-on session ends with something you can use every day.',
   /*
    * Images are cut from the v30 social artwork (Practical_AI_Workshop_Artwork_v30_FINAL/social),
-   * with feathered edges so they sit on the cream sections. The posters
+   * cropped inside the artwork's faded edges and upscaled with Real-ESRGAN, so they stay crisp. The posters
    * themselves are not used: their QR codes open a demo site.
    */
   heroImage: {
-    src: '/workshops/art/practical-ai-hero.webp',
-    width: 1080,
-    height: 640,
+    src: '/workshops/art/practical-ai-hero-v3.webp',
+    width: 1820,
+    height: 946,
     alt: 'A priest, a religious sister and lay colleagues smiling around a laptop',
   },
   groupImage: {
-    src: '/workshops/art/practical-ai-group.webp',
-    width: 480,
-    height: 500,
+    src: '/workshops/art/practical-ai-group-v2.webp',
+    width: 1110,
+    height: 1005,
     alt: 'A priest, a religious sister and lay leaders holding phones, tablets, books and a camera',
   },
   /** Decorative illustration beside "What you'll take back". */
   teamImage: {
-    src: '/workshops/art/practical-ai-team.webp',
-    width: 540,
-    height: 355,
+    src: '/workshops/art/practical-ai-team-v2.webp',
+    width: 1170,
+    height: 688,
   },
   /** 1200×630, drawn in the artwork style, with no QR code or phone number. */
   ogImage: '/workshops/practical-ai-share.jpg',
@@ -194,28 +194,36 @@ export const scheduleParts = [
     from: '9:00',
     label: 'Morning',
     title: 'Get started with AI',
-    image: '/workshops/art/day-morning.webp',
+    image: '/workshops/art/day-morning-v2.webp',
+    width: 1065,
+    height: 630,
     note: 'By morning tea, everyone in the room has used AI for real.',
   },
   {
     from: '11:00',
     label: 'Late morning',
     title: 'Save hours every week',
-    image: '/workshops/art/day-late-morning.webp',
+    image: '/workshops/art/day-late-morning-v2.webp',
+    width: 1074,
+    height: 576,
     note: 'Two jobs you do every week, done in a fraction of the time.',
   },
   {
     from: '13:40',
     label: 'Afternoon',
     title: 'Share your faith, in your language',
-    image: '/workshops/art/day-afternoon.webp',
+    image: '/workshops/art/day-afternoon-v2.webp',
+    width: 1005,
+    height: 684,
     note: 'In English, and in the languages your people speak.',
   },
   {
     from: '15:45',
     label: 'Late afternoon',
     title: 'Take it home to your institution',
-    image: '/workshops/art/day-late-afternoon.webp',
+    image: '/workshops/art/day-late-afternoon-v2.webp',
+    width: 1041,
+    height: 645,
     note: 'AI serves your ministry. It never replaces your prayer, your judgement or your presence.',
   },
 ] as const
