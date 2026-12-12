@@ -571,6 +571,29 @@ html[data-announce-dismissed] .announce-bar {
   color: #FFFFFF;
 }
 
+/* Workshop promo card CTA: the site's gold highlight with a soft pulsing
+   glow, so it stands out from the plum buttons around it. Black on gold
+   clears AA. The pulse stops for reduced-motion users. */
+.promo-cta {
+  background: linear-gradient(100deg, #F6C95A 0%, var(--color-gold) 55%, #E0A52C 100%);
+  color: #000000;
+  box-shadow: 0 8px 24px -6px rgba(239, 184, 60, 0.65);
+  animation: promo-cta-glow 2.4s ease-in-out infinite;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.workshop-card:hover .promo-cta,
+.workshop-card:focus-visible .promo-cta {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+@keyframes promo-cta-glow {
+  0%, 100% { box-shadow: 0 8px 24px -6px rgba(239, 184, 60, 0.65), 0 0 0 0 rgba(239, 184, 60, 0.45); }
+  50% { box-shadow: 0 8px 24px -6px rgba(239, 184, 60, 0.65), 0 0 0 8px rgba(239, 184, 60, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-cta { animation: none; }
+}
+
 /* Capability cards: a warm wash that lifts in on hover or keyboard focus. */
 .capability-card__wash {
   opacity: 0;

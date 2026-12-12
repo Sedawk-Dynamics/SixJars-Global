@@ -87,7 +87,7 @@ export default function WorkshopPromoCard({ placement }: { placement: 'home' | '
           </span>
 
           <span
-            className="art-button shrink-0 inline-flex items-center justify-center gap-2 rounded-full px-6 text-sm font-bold w-full sm:w-auto"
+            className="promo-cta shrink-0 inline-flex items-center justify-center gap-2 rounded-full px-6 text-sm font-bold w-full sm:w-auto"
             style={{ minHeight: 48 }}
           >
             {open ? 'See details and register' : 'See workshop details'}
