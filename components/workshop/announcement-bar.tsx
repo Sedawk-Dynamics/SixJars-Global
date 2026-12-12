@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import AnnouncementDismiss from '@/components/workshop/announcement-dismiss'
-import { ANNOUNCE_DISMISS_KEY, WORKSHOP_PATH, workshopState } from '@/lib/workshop'
+import { ANNOUNCE_DISMISS_KEY, REGISTRATION_URL, WORKSHOP_PATH, workshopState } from '@/lib/workshop'
 
 /**
  * A. Announcement bar above the site header on every page, until
@@ -25,14 +25,26 @@ export default function AnnouncementBar() {
             <span className="hidden sm:inline"> 2027 · Bengaluru</span> ·{' '}
             <span className="whitespace-nowrap">Register by 15 Jan</span>
           </p>
-          <Link
-            href={`${WORKSHOP_PATH}#register`}
-            className="inline-flex items-center rounded-full px-4 text-[13px] font-bold transition-transform duration-200 hover:-translate-y-px"
-            style={{ background: 'var(--color-plum)', color: 'var(--color-ivory)', minHeight: 32 }}
-          >
-            Register
-            <span className="sr-only"> for the Practical AI workshop on 13 February 2027</span>
-          </Link>
+          <span className="inline-flex items-center gap-2">
+            <a
+              href={REGISTRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-full px-4 text-[13px] font-bold transition-transform duration-200 hover:-translate-y-px"
+              style={{ background: 'var(--color-plum)', color: 'var(--color-ivory)', minHeight: 32 }}
+            >
+              Register
+              <span className="sr-only"> for the Practical AI workshop on 13 February 2027 (opens in a new tab)</span>
+            </a>
+            <Link
+              href={`${WORKSHOP_PATH}#register`}
+              className="inline-flex items-center rounded-full px-4 text-[13px] font-bold transition-transform duration-200 hover:-translate-y-px"
+              style={{ border: '1.5px solid var(--color-plum)', color: 'var(--color-plum)', minHeight: 32 }}
+            >
+              Know more
+              <span className="sr-only"> about the Practical AI workshop</span>
+            </Link>
+          </span>
         </div>
         <AnnouncementDismiss storageKey={ANNOUNCE_DISMISS_KEY} />
       </div>

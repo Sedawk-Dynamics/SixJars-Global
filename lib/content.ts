@@ -869,8 +869,8 @@ export const org = {
   /** Full registered office, as shown under About → Company details. */
   registeredOffice:
     'Cumins Genesis, Flat D-411, 2nd Main Rd, Silver Cloud Layout, Kalkere Main Rd, Horamavu, Bengaluru, Karnataka 560043, India',
-  phone: '+91 96329 88066',
-  phoneHref: '+919632988066',
+  phone: '+91 90712 42400',
+  phoneHref: '+919071242400',
   /** Customer care. */
   email: 'hello@sixjarsglobal.com',
   /** Privacy requests, grievances and security reports. */

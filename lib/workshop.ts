@@ -8,7 +8,7 @@ import { SITE_URL } from '@/lib/seo'
  * FAQ come from developer brief v1.0 (8 Dec 2026); the audience, outcomes and
  * session wording follow the client's final v30 social artwork (10 Dec 2026).
  * The site collects no personal or payment data for this event: it links out
- * to the registration form, a UPI app and WhatsApp.
+ * to the registration site, which takes the form and the payment.
  */
 
 export const WORKSHOP_PATH = '/capabilities/ai-academy/practical-ai-for-ministry'
@@ -66,50 +66,24 @@ export const workshop = {
   ogImage: '/workshops/practical-ai-share.jpg',
 } as const
 
-/* ── Links out ───────────────────────────────────────────────────────────
-   Never add an amount (am=) to the UPI link: group payments differ, so the
-   payer types the amount. The link is the bank's merchant QR, decoded and
-   checked character for character — change nothing in it.            */
+/* ── Links out ─────────────────────────────────────────────────────── */
+
+/** Registration site (form and payment). Every Register button links here. */
+export const REGISTRATION_URL = 'https://ai-workshop-site-1060340763791.asia-south1.run.app/'
 
 /**
- * Microsoft Form for registration.
- *
- * INCOMPLETE: brief v1.0 cuts this URL off at the page edge (the PDF text
- * stops at "…HkYRJYs"), so the form id below is truncated and the link will
- * not open the form. Replace it with the full link from Sreejith before
- * go-live. The desktop registration QR is generated from this same value.
+ * Microsoft Form for registration, as encoded in the client's registration QR
+ * (12 Dec 2026). The QR on the page is drawn from this value.
  */
 export const REGISTRATION_FORM_URL =
-  'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=nTcISxYN5kCzZmyIHW0QCqb2up4mxEdHkYRJYs'
+  'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=nTcISxYN5kCzZmyIHW0QCqb2up4mxEdHkYRJYskZC8RUNEFDNEZIQzFHSFlJWDFQUEpKSlNBOEVENi4u'
 
-export const upi = {
-  id: 'sbibhim.022211900875951-ym673802@sbipay',
-  /** What the payer's app shows: the bank's short form of the legal name. */
-  payee: 'SIX JARS GLOBAL OPC PRIVA',
-  link:
-    'upi://pay?pa=sbibhim.022211900875951-ym673802@sbipay&pn=SIX%20JARS%20GLOBAL%20OPC%20PRIVA&mc=7399&tn=Static%20QR&mode=01&orgid=180080&mid=022211900875951&msid=07122026172157&purpose=00',
-  /** Traced from the bank QR in the brief; decodes to exactly the same payload. */
-  qrSvg: '/workshops/SixJars_UPI_Payment_QR.svg',
-  qrPng: '/workshops/SixJars_UPI_Payment_QR.png',
-} as const
-
-/** The only contact number on the event page: it confirms payments. */
+/** The only contact number on the event page. */
 export const desk = {
   phone: '+91 90712 42400',
   phoneHref: '+919071242400',
   whatsapp: 'https://wa.me/919071242400',
 } as const
-
-const whatsappMessage = [
-  'Hi, I have registered and paid for Practical AI on 13 Feb 2027.',
-  'Name: ',
-  'Institution: ',
-  'Number of seats: ',
-  'UPI reference: ',
-  'Invoice name and GSTIN (optional): ',
-].join('\n')
-
-export const WHATSAPP_CONFIRM_URL = `${desk.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`
 
 /* ── Page states ─────────────────────────────────────────────────────────
    The page and the promotional pieces switch on fixed dates in IST. Pages
@@ -265,13 +239,13 @@ export const faq = [
   { q: 'Who is this workshop for?', a: 'Priests, religious sisters and brothers, and lay ministry leaders. No technical background is needed.' },
   { q: 'What should I bring?', a: 'Your laptop and its charger. A laptop is a must.' },
   { q: 'What language is the workshop taught in?', a: 'English, with examples in Kannada, Tamil, Malayalam, Hindi, Telugu and Bengali.' },
-  { q: 'How do I register?', a: 'Fill in the registration form, pay by UPI, and send a screenshot of your payment on WhatsApp to +91 90712 42400. Each person fills in their own form.' },
-  { q: 'How do I pay?', a: 'By UPI, using any UPI app such as GPay, PhonePe, Paytm or BHIM. Scan the QR code or use the UPI ID on this page. Your app will show the name SIX JARS GLOBAL OPC PRIVA.' },
-  { q: 'Is there a group rate?', a: 'Yes. When 3 or more people from the same institution register, each pays ₹1,000 instead of ₹1,100. Each person fills in their own form, and you can send one payment for the whole group.' },
-  { q: 'When is my seat confirmed?', a: 'When we reply to your WhatsApp message after checking your form and payment. There are 100 seats, confirmed in the order payments are received.' },
+  { q: 'How do I register?', a: 'Select Register on this page, or scan the QR code, and complete the online registration. You can register a group in one go.' },
+  { q: 'How do I pay?', a: 'Online, as part of registration. The amount is shown for the number of people you register.' },
+  { q: 'Is there a group rate?', a: 'Yes. When 3 or more people from the same institution register, each pays ₹1,000 instead of ₹1,100. One registration and one payment can cover the whole group.' },
+  { q: 'When is my seat confirmed?', a: 'When your registration and payment are complete. There are 100 seats, confirmed in the order payments are received.' },
   { q: 'Will I get a GST invoice?', a: 'Yes. Six Jars Global issues a GST invoice for every registration once your payment is confirmed.' },
-  { q: "Can the invoice be in my institution's name?", a: "Yes. Send your institution's name, billing address and GSTIN with your payment screenshot on WhatsApp." },
-  { q: 'Can I cancel and get a refund?', a: 'Yes, if you cancel by 10 February 2027. Send your cancellation on WhatsApp to +91 90712 42400 and we will refund the full fee to the UPI account you paid from. There are no refunds for cancellations after 10 February 2027 or for no-shows, because the venue confirms meals and seating three days before the event.' },
+  { q: "Can the invoice be in my institution's name?", a: "Yes. Send your institution's name, billing address and GSTIN on WhatsApp to +91 90712 42400." },
+  { q: 'Can I cancel and get a refund?', a: 'Yes, if you cancel by 10 February 2027. Send your cancellation on WhatsApp to +91 90712 42400 and we will refund the full fee. There are no refunds for cancellations after 10 February 2027 or for no-shows, because the venue confirms meals and seating three days before the event.' },
   { q: 'What happens if Six Jars Global cancels the workshop?', a: 'You get a full refund.' },
   { q: 'What is the last date to register?', a: '15 January 2027. There are no walk-ins on the day.' },
   { q: 'Will I get a certificate?', a: 'Yes. Everyone who attends the full day receives a certificate.' },

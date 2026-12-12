@@ -16,6 +16,7 @@ import {
   bringNote,
   eventSchema,
   faculty,
+  REGISTRATION_URL,
   outcomes,
   outcomesHeading,
   scheduleByPart,
@@ -171,11 +172,15 @@ export default function PracticalAiWorkshopPage() {
                         </p>
                       </div>
                       <a
-                        href="#register"
+                        href={REGISTRATION_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track="open_form"
                         className="art-button group shrink-0 inline-flex items-center justify-center gap-2 px-7 rounded-full text-base font-bold transition-transform duration-200 hover:-translate-y-0.5"
                         style={{ minHeight: 52 }}
                       >
                         Register now
+                        <span className="sr-only"> (opens in a new tab)</span>
                         <ArrowRight
                           size={17}
                           aria-hidden="true"

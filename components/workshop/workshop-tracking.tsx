@@ -4,8 +4,7 @@ import { useEffect } from 'react'
 
 /**
  * Counts clicks on elements marked `data-track="<event_name>"` as Google
- * Analytics events (open_form, pay_upi, save_qr, copy_upi, whatsapp_confirm,
- * institution_enquiry).
+ * Analytics events (open_form, institution_enquiry).
  *
  * Only for visitors who accepted analytics: `window.__sjgGa` is set by the
  * Google tag in app/layout.tsx only after that opt-in, and a withdrawn

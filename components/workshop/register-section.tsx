@@ -1,26 +1,13 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { ArrowUpRight, Download, Smartphone } from 'lucide-react'
-import CopyUpiButton from '@/components/workshop/copy-upi-button'
+import { ArrowUpRight } from 'lucide-react'
 import RegistrationQr from '@/components/workshop/registration-qr'
-import {
-  REGISTRATION_FORM_URL,
-  WHATSAPP_CONFIRM_URL,
-  desk,
-  upi,
-  workshop,
-} from '@/lib/workshop'
-
-/** WhatsApp button colour: the poster's #1F8F4E darkened to clear 4.5:1 with white text. */
-const WHATSAPP_GREEN = '#1A7A43'
-
-const primaryButton =
-  'inline-flex w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-bold text-center transition-transform duration-200 hover:-translate-y-0.5'
+import { REGISTRATION_FORM_URL, REGISTRATION_URL, desk, workshop } from '@/lib/workshop'
 
 /**
- * 4.6 Register and pay — three numbered steps. A phone cannot scan a QR code
- * shown on its own screen, so phones (< 768 px) get buttons and desktops get
- * QR codes. The site never collects personal or payment details: every step
- * links out to the form, a UPI app or WhatsApp.
+ * 4.6 Register: one card with the Register button (the external registration
+ * site, which takes the form and the payment) and, on desktops, the client's
+ * registration QR to scan with a phone. A phone cannot scan a QR code shown
+ * on its own screen, so phones (< 768 px) get the button only.
  */
 export default function RegisterSection() {
   return (
@@ -48,111 +35,54 @@ export default function RegisterSection() {
           Registering a team? Groups of 3 or more pay ₹1,000 each.
         </p>
 
-        <ol className="mt-8 grid md:grid-cols-3 gap-5">
-          <Step number={1} title="Fill in the form">
-            <p>One form per person. For a group, each person fills in their own form.</p>
+        <div
+          className="art-panel mt-8 max-w-3xl rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-8"
+          style={{ color: 'rgba(0,0,0,0.75)' }}
+        >
+          <div className="flex-1">
+            <h3 className="font-sans text-lg font-bold" style={{ color: 'var(--color-plum)' }}>
+              Register online
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed">
+              ₹1,100 per person, or ₹1,000 each for 3 or more. Register and pay in one
+              go, for yourself or for your whole group.
+            </p>
             <a
-              href={REGISTRATION_FORM_URL}
+              href={REGISTRATION_URL}
               target="_blank"
               rel="noopener noreferrer"
               data-track="open_form"
-              className={`${primaryButton} mt-5`}
-              style={{ minHeight: 48, background: 'var(--color-plum)', color: 'var(--color-ivory)' }}
+              className="art-button mt-5 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full px-8 text-base font-bold transition-transform duration-200 hover:-translate-y-0.5"
+              style={{ minHeight: 52 }}
             >
-              Open registration form
-              <ArrowUpRight size={16} aria-hidden="true" />
+              Register
+              <ArrowUpRight size={17} aria-hidden="true" />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <div className="hidden md:flex flex-col items-center mt-5">
-              <QrFrame>
-                <RegistrationQr value={REGISTRATION_FORM_URL} label="QR code for the registration form" />
-              </QrFrame>
-              <p className="mt-2 text-xs" style={{ color: 'rgba(0,0,0,0.65)' }}>
-                Or scan with your phone
-              </p>
-            </div>
-          </Step>
-
-          <Step number={2} title="Pay by UPI">
-            <p>
-              ₹1,100 per person, or ₹1,000 each for 3 or more. One payment for a group is fine.
-              Your app will show <strong style={{ color: 'var(--color-plum)' }}>{upi.payee}</strong>.
-            </p>
-
-            {/* Phones: open the UPI app directly, or save the QR to scan from the gallery. */}
-            <div className="md:hidden mt-5 space-y-3">
+            <p className="mt-4 text-sm leading-relaxed">
+              Questions? Call or WhatsApp{' '}
               <a
-                href={upi.link}
-                data-track="pay_upi"
-                className={primaryButton}
-                style={{ minHeight: 48, background: 'var(--color-plum)', color: 'var(--color-ivory)' }}
+                href={desk.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline underline-offset-2"
+                style={{ color: 'var(--color-wine)' }}
               >
-                <Smartphone size={16} aria-hidden="true" />
-                Pay with a UPI app
+                {desk.phone}
+                <span className="sr-only"> (opens WhatsApp in a new tab)</span>
               </a>
-              <a
-                href={upi.qrPng}
-                download="SixJars_UPI_Payment_QR.png"
-                data-track="save_qr"
-                className={primaryButton}
-                style={{ minHeight: 48, border: '1.5px solid var(--color-plum)', color: 'var(--color-plum)' }}
-              >
-                <Download size={16} aria-hidden="true" />
-                Save QR code
-              </a>
-              <p className="text-xs leading-relaxed" style={{ color: 'rgba(0,0,0,0.65)' }}>
-                Or save the QR, open GPay, PhonePe or Paytm, and scan it from your gallery.
-              </p>
-            </div>
-
-            {/* Desktops: the merchant QR, to scan with a phone. */}
-            <div className="hidden md:flex flex-col items-center mt-5">
-              <QrFrame>
-                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, no optimisation needed */}
-                <img
-                  src={upi.qrSvg}
-                  width={220}
-                  height={220}
-                  loading="lazy"
-                  alt="UPI payment QR code for Six Jars Global"
-                />
-              </QrFrame>
-              <p className="mt-2 text-xs" style={{ color: 'rgba(0,0,0,0.65)' }}>
-                Scan with any UPI app
-              </p>
-            </div>
-
-            <div
-              className="mt-4 flex items-center gap-2 rounded-lg p-2 pl-3"
-              style={{ background: '#F9F4E8', border: '1px solid var(--color-line)' }}
-            >
-              <span className="sr-only">UPI ID: </span>
-              <code id="upi-id" className="flex-1 min-w-0 text-xs leading-snug break-all" style={{ color: '#000000' }}>
-                {upi.id}
-              </code>
-              <CopyUpiButton value={upi.id} targetId="upi-id" />
-            </div>
-          </Step>
-
-          <Step number={3} title="Send the screenshot">
-            <p>
-              Send a screenshot of your payment on WhatsApp to{' '}
-              <strong style={{ color: 'var(--color-plum)' }}>{desk.phone}</strong>. Your seat is
-              confirmed when we reply. Your GST invoice follows.
+              .
             </p>
-            <a
-              href={WHATSAPP_CONFIRM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="whatsapp_confirm"
-              className={`${primaryButton} mt-5`}
-              style={{ minHeight: 48, background: WHATSAPP_GREEN, color: '#FFFFFF' }}
-            >
-              Send screenshot on WhatsApp
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </Step>
-        </ol>
+          </div>
+          <div className="hidden md:flex flex-col items-center shrink-0">
+            <QrFrame>
+              <RegistrationQr value={REGISTRATION_FORM_URL} label="QR code for the registration form" />
+            </QrFrame>
+            <p className="mt-2 text-xs" style={{ color: 'rgba(0,0,0,0.65)' }}>
+              Or scan with your phone
+            </p>
+          </div>
+        </div>
 
         <p className="mt-6 text-sm" style={{ color: 'rgba(0,0,0,0.72)' }}>
           {workshop.deadlines}
@@ -202,26 +132,6 @@ export function ClosedNotice({ className = '' }: { className?: string }) {
       </a>
       .
     </p>
-  )
-}
-
-function Step({ number, title, children }: { number: number; title: string; children: ReactNode }) {
-  return (
-    <li className="art-panel flex flex-col rounded-2xl p-6" style={{ color: 'rgba(0,0,0,0.75)' }}>
-      <h3 className="flex items-center gap-3 font-sans text-lg font-bold" style={{ color: 'var(--color-plum)' }}>
-        <span
-          aria-hidden="true"
-          className="art-button inline-flex w-8 h-8 shrink-0 items-center justify-center rounded-full text-sm font-bold"
-        >
-          {number}
-        </span>
-        <span>
-          <span className="sr-only">Step {number}: </span>
-          {title}
-        </span>
-      </h3>
-      <div className="mt-3 text-sm leading-relaxed flex-1 flex flex-col">{children}</div>
-    </li>
   )
 }
 
