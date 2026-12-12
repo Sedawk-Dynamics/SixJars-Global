@@ -42,12 +42,13 @@ export const workshop = {
   /*
    * Images are cut from the v30 social artwork (Practical_AI_Workshop_Artwork_v30_FINAL/social),
    * cropped inside the artwork's faded edges and upscaled with Real-ESRGAN, so they stay crisp. The posters
-   * themselves are not used: their QR codes open a demo site.
+   * themselves are not used: their QR codes open a demo site. The hero photo
+   * was replaced with the client's new image on 12 Dec 2026.
    */
   heroImage: {
-    src: '/workshops/art/practical-ai-hero-v3.webp',
-    width: 1820,
-    height: 946,
+    src: '/workshops/art/practical-ai-hero-v4.webp',
+    width: 1408,
+    height: 732,
     alt: 'A priest, a religious sister and lay colleagues smiling around a laptop',
   },
   groupImage: {
