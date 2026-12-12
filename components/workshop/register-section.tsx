@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
 import RegistrationQr from '@/components/workshop/registration-qr'
-import { REGISTRATION_FORM_URL, REGISTRATION_URL, desk, workshop } from '@/lib/workshop'
+import { REGISTRATION_FORM_URL, REGISTRATION_URL, desk, included, workshop } from '@/lib/workshop'
 
 /**
  * 4.6 Register: one card with the Register button (the external registration
@@ -36,7 +36,7 @@ export default function RegisterSection() {
         </p>
 
         <div
-          className="art-panel mt-8 max-w-3xl rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-8"
+          className="art-panel mt-8 max-w-4xl rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-8"
           style={{ color: 'rgba(0,0,0,0.75)' }}
         >
           <div className="flex-1">
@@ -47,6 +47,17 @@ export default function RegisterSection() {
               ₹1,100 per person, or ₹1,000 each for 3 or more. Register and pay in one
               go, for yourself or for your whole group.
             </p>
+            <p className="mt-4 text-[11px] font-bold tracking-[0.16em] uppercase" style={{ color: 'var(--art-gold-text)' }}>
+              Your fee includes
+            </p>
+            <ul className="mt-2 grid sm:grid-cols-2 gap-x-5 gap-y-1.5 text-sm">
+              {included.map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <Check size={16} strokeWidth={3} aria-hidden="true" className="mt-0.5 shrink-0" style={{ color: 'var(--art-maroon-2)' }} />
+                  {item}
+                </li>
+              ))}
+            </ul>
             <a
               href={REGISTRATION_URL}
               target="_blank"

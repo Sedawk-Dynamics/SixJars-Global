@@ -98,7 +98,9 @@ export const desk = {
 export type WorkshopState = 'open' | 'closed' | 'over'
 
 const STATES: readonly WorkshopState[] = ['open', 'closed', 'over']
-const REGISTRATION_CLOSES = Date.parse('2027-01-16T00:00:00+05:30')
+/** End of 15 January 2027 in IST; also drives the countdown on the page. */
+export const REGISTRATION_CLOSES_AT = '2027-01-16T00:00:00+05:30'
+const REGISTRATION_CLOSES = Date.parse(REGISTRATION_CLOSES_AT)
 const EVENT_OVER = Date.parse('2027-02-14T00:00:00+05:30')
 
 function currentTime(): number {
@@ -211,6 +213,70 @@ export function scheduleByPart() {
     return { ...part, items: schedule.slice(start, end) }
   })
 }
+
+/** Languages in the 14:40 session, after English. */
+export const languages = ['Kannada', 'Tamil', 'Malayalam', 'Hindi', 'Telugu', 'Bengali'] as const
+
+/** The day in numbers, counted from the schedule so they stay true. */
+export function dayStats() {
+  const practice = schedule.filter(
+    (s) => s.kind === 'session' && (s.pill === 'Hands-on' || s.pill === 'Guided practice'),
+  ).length
+  return [
+    { value: '1', label: 'Full day, 9 AM to 5 PM' },
+    { value: String(practice), label: 'Hands-on practice sessions' },
+    { value: String(languages.length + 1), label: 'Languages, English included' },
+    { value: '100', label: 'Seats only, no walk-ins' },
+  ]
+}
+
+/** "Sound familiar?": a weekly frustration, and the session that answers it. */
+export const painPoints = [
+  {
+    pain: 'Sunday’s homily, started from a blank page late on Saturday night.',
+    gain: 'Prepare lessons, homilies and talks from sources you trust, the same way every week.',
+    at: '11:00',
+  },
+  {
+    pain: 'An evening lost to minutes and follow-up emails after every meeting.',
+    gain: 'Leave with a format that turns any meeting into minutes, emails and an action list.',
+    at: '12:00',
+  },
+  {
+    pain: 'Wanting to reach young people online, without knowing where to begin.',
+    gain: 'Build a Gospel reflection reel step by step, and be honest about what is AI.',
+    at: '13:40',
+  },
+  {
+    pain: 'Your people speak Kannada, Tamil or Malayalam. Your materials don’t.',
+    gain: 'See AI work in English and in the languages your people speak.',
+    at: '14:40',
+  },
+] as const
+
+/** "Still wondering?": the three doubts people raise, answered from the programme. */
+export const doubts = [
+  {
+    q: '“I’m not a tech person.”',
+    a: 'No technical background is needed. You use AI for real before morning tea, with software engineers beside you all day.',
+  },
+  {
+    q: '“Does AI belong in ministry?”',
+    a: 'The day opens with the Church’s guidance in plain language. AI serves your ministry. It never replaces your prayer, your judgement or your presence.',
+  },
+  {
+    q: '“Will I actually use it?”',
+    a: 'Every hands-on session ends with something you take home, plus a printed workbook and self-study tasks for the weeks after.',
+  },
+] as const
+
+/** What the fee covers (FAQ and the 16:15 and 16:40 sessions). */
+export const included = [
+  'Morning tea, lunch and hi-tea',
+  'Printed workbook',
+  'Certificate for full attendance',
+  'Optional free consultation for your institution',
+] as const
 
 /** "This is for you if you are a…" */
 export const audience = ['Priest', 'Religious sister', 'Religious brother', 'Lay ministry leader'] as const

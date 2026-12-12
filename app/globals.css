@@ -571,6 +571,52 @@ html[data-announce-dismissed] .announce-bar {
   color: #FFFFFF;
 }
 
+/* Workshop page: full-width maroon band (day in numbers, mid-page CTA). */
+.stats-band {
+  background:
+    radial-gradient(ellipse 60% 120% at 50% 0%, rgba(239, 184, 60, 0.14), transparent 70%),
+    linear-gradient(100deg, var(--art-maroon) 0%, var(--art-maroon-2) 100%);
+  border-top: 3px solid var(--art-gold);
+  border-bottom: 3px solid var(--art-gold);
+}
+
+/* Cards rise in as they scroll into view, where the browser supports
+   scroll-driven animations. Elsewhere, and for reduced-motion users, they
+   are simply visible: the content never waits on the effect. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes reveal-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+.familiar-card {
+  /* `translate`, not `transform`, so the hover lift doesn't fight .reveal. */
+  transition: translate 0.25s ease, box-shadow 0.25s ease;
+}
+.familiar-card:hover {
+  translate: 0 -3px;
+  box-shadow: 0 22px 40px -28px rgba(78, 13, 35, 0.55);
+}
+
+.countdown-in {
+  animation: countdown-fade 0.5s ease both;
+}
+@keyframes countdown-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .countdown-in { animation: none; }
+}
+
 /* Workshop promo card CTA: a teal-to-emerald gradient, a colour used nowhere
    else on the site, so it pops against the plum, gold and cream. A soft glow
    pulses and a light shimmer sweeps across it. White text clears AA on both

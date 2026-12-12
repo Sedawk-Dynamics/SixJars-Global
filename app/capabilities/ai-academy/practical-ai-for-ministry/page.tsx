@@ -2,9 +2,23 @@ import type { CSSProperties, ReactNode } from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, CalendarDays, Check, Clock, Hand, IndianRupee, MapPin, type LucideIcon } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowRight,
+  Award,
+  CalendarDays,
+  Check,
+  Clock,
+  Hand,
+  IndianRupee,
+  Laptop,
+  MapPin,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
 import JsonLd from '@/components/json-ld'
 import { Breadcrumbs } from '@/components/page-header'
+import Countdown from '@/components/workshop/countdown'
 import RegisterSection, { ClosedNotice, RegistrationsClosed } from '@/components/workshop/register-section'
 import StickyRegisterBar from '@/components/workshop/sticky-register-bar'
 import WorkshopFaq from '@/components/workshop/workshop-faq'
@@ -16,9 +30,13 @@ import {
   bringNote,
   eventSchema,
   faculty,
+  REGISTRATION_CLOSES_AT,
   REGISTRATION_URL,
+  dayStats,
+  doubts,
   outcomes,
   outcomesHeading,
+  painPoints,
   scheduleByPart,
   workshop,
   workshopState,
@@ -64,6 +82,12 @@ const cardStyle = {
   border: '1px solid var(--art-line)',
   boxShadow: '0 16px 34px -30px rgba(78,13,35,0.5)',
 }
+
+const heroChips: { icon: LucideIcon; text: string }[] = [
+  { icon: Laptop, text: 'No technical background needed' },
+  { icon: Award, text: 'Certificate included' },
+  { icon: Users, text: 'Group rate for 3 or more' },
+]
 
 export default function PracticalAiWorkshopPage() {
   const state = workshopState()
@@ -119,6 +143,18 @@ export default function PracticalAiWorkshopPage() {
               >
                 {workshop.tagline}
               </p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {heroChips.map(({ icon: Icon, text }) => (
+                  <li
+                    key={text}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs sm:text-sm font-semibold"
+                    style={{ background: '#FFFFFF', border: '1px solid var(--art-line)', color: 'var(--color-plum)' }}
+                  >
+                    <Icon size={15} aria-hidden="true" style={{ color: 'var(--art-gold-text)' }} />
+                    {text}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2">
@@ -170,6 +206,9 @@ export default function PracticalAiWorkshopPage() {
                         <p className="mt-1.5 text-sm font-semibold" style={{ color: 'rgba(0,0,0,0.72)' }}>
                           {workshop.seats}
                         </p>
+                        <div className="mt-3">
+                          <Countdown until={REGISTRATION_CLOSES_AT} />
+                        </div>
                       </div>
                       <a
                         href={REGISTRATION_URL}
@@ -191,12 +230,83 @@ export default function PracticalAiWorkshopPage() {
                   ) : (
                     <ClosedNotice className="mt-7 text-base" />
                   )}
+                  <a
+                    href="#day"
+                    className="group mt-5 inline-flex items-center gap-2 text-sm font-bold underline-offset-4 hover:underline"
+                    style={{ color: 'var(--color-wine)' }}
+                  >
+                    See the day, hour by hour
+                    <ArrowDown size={15} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-y-0.5" />
+                  </a>
                 </>
               )}
             </div>
           </div>
         </div>
       </header>
+
+      {/* ── The day in numbers ───────────────────────────────────────── */}
+      <section aria-label="The day in numbers" className="stats-band on-dark">
+        <ul className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-8 lg:py-10 grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6">
+          {dayStats().map((s) => (
+            <li key={s.label} className="reveal text-center lg:border-l lg:first:border-l-0" style={{ borderColor: 'rgba(239,184,60,0.3)' }}>
+              <span
+                className="block font-semibold leading-none"
+                style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(2.75rem, 5vw, 3.75rem)', color: 'var(--color-gold)' }}
+              >
+                {s.value}
+              </span>
+              <span className="mt-2 block text-sm font-semibold" style={{ color: 'rgba(255,255,255,0.86)' }}>
+                {s.label}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ── Sound familiar? ──────────────────────────────────────────── */}
+      <section
+        aria-labelledby="familiar-heading"
+        className="art-cream py-12 lg:py-16"
+        style={{ '--glow-x': '85%' } as CSSProperties}
+      >
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <p className={kicker} style={goldText}>
+            Sound familiar?
+          </p>
+          <h2 id="familiar-heading" className={`${sectionHeading} text-balance`} style={sectionHeadingStyle}>
+            The week fills up. Ministry waits.
+          </h2>
+          <p className="mt-3 max-w-2xl text-base sm:text-lg leading-relaxed" style={{ color: 'rgba(0,0,0,0.72)' }}>
+            Each of these has its own session on 13 February. You practise it on your own laptop and
+            take the method home.
+          </p>
+
+          <ul className="mt-8 grid md:grid-cols-2 gap-5">
+            {painPoints.map((p) => (
+              <li key={p.at} className="reveal familiar-card flex flex-col rounded-2xl overflow-hidden" style={cardStyle}>
+                <p
+                  className="px-6 pt-5 pb-4 italic leading-snug"
+                  style={{ fontFamily: 'var(--font-heading)', color: 'rgba(78,13,35,0.78)', fontSize: '1.3rem' }}
+                >
+                  {p.pain}
+                </p>
+                <div className="flex-1 flex gap-3 px-6 py-4" style={{ background: 'var(--art-callout)', borderTop: '1px solid var(--art-line)' }}>
+                  <span aria-hidden="true" className="art-button mt-0.5 inline-flex w-7 h-7 shrink-0 items-center justify-center rounded-full">
+                    <Check size={14} strokeWidth={3} />
+                  </span>
+                  <p className="text-sm sm:text-base font-semibold leading-snug" style={{ color: 'var(--color-plum)' }}>
+                    {p.gain}
+                    <span className="mt-1 block text-xs font-bold tracking-[0.12em] uppercase" style={goldText}>
+                      Session at {p.at}
+                    </span>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* ── 4.2 What you'll take back ─────────────────────────────────── */}
       <section aria-labelledby="outcomes-heading" className="py-12 lg:py-16" style={{ background: 'var(--art-paper)' }}>
@@ -226,7 +336,7 @@ export default function PracticalAiWorkshopPage() {
 
           <ul className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {outcomes.map((o) => (
-              <li key={o.title} className="flex gap-3 rounded-2xl p-5" style={cardStyle}>
+              <li key={o.title} className="reveal flex gap-3 rounded-2xl p-5" style={cardStyle}>
                 <span
                   aria-hidden="true"
                   className="art-button inline-flex w-8 h-8 shrink-0 items-center justify-center rounded-full"
@@ -249,8 +359,9 @@ export default function PracticalAiWorkshopPage() {
 
       {/* ── 4.3 The day ──────────────────────────────────────────────── */}
       <section
+        id="day"
         aria-labelledby="day-heading"
-        className="art-cream py-12 lg:py-16"
+        className="art-cream py-12 lg:py-16 scroll-mt-4"
         style={{ '--glow-x': '8%' } as CSSProperties}
       >
         <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
@@ -265,7 +376,7 @@ export default function PracticalAiWorkshopPage() {
             {scheduleByPart().map((part) => (
               <div
                 key={part.label}
-                className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-12 gap-y-5 items-start"
+                className="reveal grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-12 gap-y-5 items-start"
               >
                 <div>
                   <p className={kicker} style={goldText}>
@@ -302,6 +413,69 @@ export default function PracticalAiWorkshopPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── Mid-page call to action ──────────────────────────────────── */}
+      {state === 'open' && (
+        <section aria-labelledby="cta-heading" className="stats-band on-dark">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-10 lg:py-12 flex flex-col lg:flex-row lg:items-center gap-7 lg:gap-12">
+            <div className="flex-1">
+              <h2
+                id="cta-heading"
+                className="font-semibold leading-tight text-balance"
+                style={{ color: '#FFFFFF', fontSize: 'clamp(1.75rem, 3.4vw, 2.4rem)' }}
+              >
+                One Saturday now. <span style={{ color: 'var(--color-gold)' }}>Hours back every week after.</span>
+              </h2>
+              <p className="mt-2 text-sm sm:text-base" style={{ color: 'rgba(255,255,255,0.82)' }}>
+                {workshop.fee}, or ₹1,000 each for 3 or more. Only 100 seats. Registration closes{' '}
+                {workshop.registerBy}.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+              <Countdown until={REGISTRATION_CLOSES_AT} tone="dark" />
+              <a
+                href={REGISTRATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="open_form"
+                className="group inline-flex items-center justify-center gap-2 px-8 rounded-full text-base font-bold transition-transform duration-200 hover:-translate-y-0.5"
+                style={{ minHeight: 54, background: 'var(--color-gold)', color: '#000000', boxShadow: '0 10px 30px -8px rgba(239,184,60,0.6)' }}
+              >
+                Save my seat
+                <span className="sr-only"> (opens the registration site in a new tab)</span>
+                <ArrowRight size={17} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" />
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Still wondering? ─────────────────────────────────────────── */}
+      <section aria-labelledby="doubts-heading" className="art-cream py-12 lg:py-16" style={{ '--glow-x': '50%' } as CSSProperties}>
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <p className={kicker} style={goldText}>
+            Still wondering?
+          </p>
+          <h2 id="doubts-heading" className={sectionHeading} style={sectionHeadingStyle}>
+            Three questions we hear most
+          </h2>
+          <ul className="mt-8 grid md:grid-cols-3 gap-5">
+            {doubts.map((d) => (
+              <li key={d.q} className="reveal art-panel rounded-2xl p-6">
+                <p
+                  className="italic leading-snug"
+                  style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-wine)', fontSize: '1.45rem' }}
+                >
+                  {d.q}
+                </p>
+                <p className="mt-3 text-sm sm:text-base leading-relaxed" style={{ color: 'rgba(0,0,0,0.74)' }}>
+                  {d.a}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
